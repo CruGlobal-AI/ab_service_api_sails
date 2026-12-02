@@ -19,7 +19,10 @@ module.exports = function (req, res) {
    req.ab.log("mobile/version():");
 
    var user = req.ab.user;
-   if (!user) res.ab.reauth();
+   if (!user) {
+      res.ab.reauth();
+      return;
+   }
 
    let appID = req.ab.param("ID");
    // create a new job for the service
@@ -29,7 +32,7 @@ module.exports = function (req, res) {
 
    // pass the request off to the uService:
    req.ab.serviceRequest(
-      "definition_manager.mobile-config",
+      "definition_manager.mobile-config-settings",
       jobData,
       (err, configData) => {
          if (err) {
@@ -37,6 +40,6 @@ module.exports = function (req, res) {
             return;
          }
          res.ab.success({ version: configData.version });
-      }
+      },
    );
 };
