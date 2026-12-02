@@ -14,6 +14,9 @@
  * @apiQuery {string} [where]
  */
 
+const AB = require("@digiserve/ab-utils");
+const Mysql = require("mysql");
+
 var inputParams = {
    viewID: { string: true, required: true },
    where: { string: true, optional: true },
@@ -67,14 +70,16 @@ module.exports = function (req, res) {
 
          let outputFilename = results.fileName;
 
-         let dataStore = sails.getDatastore("appbuilder");
-         let tenantConn = {};
-         Object.keys(dataStore.config).forEach((k) => {
-            tenantConn[k] = dataStore.config[k];
-         });
-         tenantConn.database = results.tenantDB;
+         // The sails ORM is off (config/hooks.js), so sails.getDatastore()
+         // is gone. Use the same ab-utils defaults the services use.
+         let tenantConn = Object.assign(
+            {},
+            AB.defaults.datastores().appbuilder,
+            { database: results.tenantDB }
+         );
+         delete tenantConn.adapter;
 
-         let connection = dataStore.driver.mysql.createConnection(tenantConn);
+         let connection = Mysql.createConnection(tenantConn);
          connection.connect();
 
          // NOTE: for streaming, do not send a callback
