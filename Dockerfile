@@ -28,12 +28,17 @@ LABEL org.opencontainers.image.title="AB API Sails" \
    org.opencontainers.image.description="Microservice for handling incoming AppBuilder API requests" \
    org.opencontainers.image.licenses="MIT"
 
-COPY . /app
-
 WORKDIR /app
+
+# Copy only the files npm needs first, so the install layer stays cached
+# until the package files change. The source is copied after the install.
+COPY package.json package-lock.json .npmrc ./
+COPY shims ./shims
 
 # Reproducible install; use npm i -f only if npm ci fails (e.g. peer deps)
 RUN npm ci && npm cache clean --force
+
+COPY . /app
 
 ENV NODE_ENV=production
 
