@@ -877,6 +877,28 @@ ___
 
 
   
+<a name='AppOld'></a>
+### App (old URL) - `GET` /mobile/app/:tenantID/:ID
+[Back to top](#top)
+
+
+<p>Respond with the index.html of the Mobile PWA. Kept so existing QR codes and links still work. New links use <code>/:tenant/mobile/:appSlug</code>.</p>
+
+**Permission:** `None`
+
+#### Parameters
+| Name     | Type       | Location    |  Description            |
+|----------|------------|-------------|-------------------------|
+| tenantID | `string` | route |  |
+| ID | `string` | route | App ID |
+#### Responses
+
+##### Success response - `200`
+
+| Name     | Type       | Description                           |
+|----------|------------|---------------------------------------|
+| html | `HTML` |  |
+  
 <a name='App'></a>
 ### App - `GET` /:tenant/mobile/:appSlug
 [Back to top](#top)
