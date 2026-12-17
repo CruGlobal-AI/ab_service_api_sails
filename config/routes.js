@@ -174,7 +174,7 @@ module.exports.routes = {
    "get /mobile/version/:ID": "mobile/version",
    "get /mobile/app/:ID/favicon.png": "mobile/favicon",
    "get /mobile/app/:tenantID/:ID/manifest.json": "mobile/manifest",
-   "get /mobile/app/:tenantID/:ID": "mobile/app",
+   "get /:tenant/mobile/:appSlug": "mobile/app-slug",
    "get /mobile/qr/:ID": "mobile/qr",
    "get /mobile/preloader/:tenantID/:appID": "mobile/preloader",
    "get /mobile/definitions/:ID": "mobile/app-defs",

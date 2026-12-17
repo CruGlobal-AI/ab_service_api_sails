@@ -878,18 +878,19 @@ ___
 
   
 <a name='App'></a>
-### App - `GET` /mobile/app/:appID
+### App - `GET` /:tenant/mobile/:appSlug
 [Back to top](#top)
 
 
-<p>Respond with the index.html of the Mobile PWA</p>
+<p>Respond with the index.html of the Mobile PWA for an App found by its URL slug. The slug is the App's name in lowercase, with dashes between words (ex: <code>kitchen_pwa</code> -> <code>/admin/mobile/kitchen-pwa</code>).</p>
 
 **Permission:** `None`
 
 #### Parameters
 | Name     | Type       | Location    |  Description            |
 |----------|------------|-------------|-------------------------|
-| appID | `string` | route |  |
+| tenant | `string` | route | must match the request's tenant |
+| appSlug | `string` | route | slug of the App name |
 #### Responses
 
 ##### Success response - `200`
@@ -897,6 +898,10 @@ ___
 | Name     | Type       | Description                           |
 |----------|------------|---------------------------------------|
 | html | `HTML` |  |
+
+##### Error response - `404`
+
+No App matches the slug, more than one App matches, or the tenant does not match.
   
 <a name='Favicon'></a>
 ### Favicon - `GET` /mobile/app/:ID/favicon.png
